@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AskDB — Ask PostgreSQL in English</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <main class="container">
+    <header class="header">
+      <h1>AskDB</h1>
+      <p class="subtitle">Ask a question in English about the Olist Brazilian e-commerce dataset and see the generated PostgreSQL query and results.</p>
+    </header>
+
+    <section class="card">
+      <form id="ask-form" novalidate>
+        <label for="question-input" class="label">Your question</label>
+        <textarea
+          id="question-input"
+          name="question"
+          rows="3"
+          maxlength="500"
+          placeholder="Example: Which 5 customer states have the highest number of orders?"
+          required
+        ></textarea>
+        <div class="form-footer">
+          <span id="char-count" class="char-count">0 / 500</span>
+          <button id="ask-button" type="submit">Ask</button>
+        </div>
+      </form>
+
+      <div class="examples">
+        <span class="examples-label">Try an example:</span>
+        <div id="examples-list" class="examples-list"></div>
+      </div>
+    </section>
+
+    <section id="status-banner" class="banner hidden" role="status" aria-live="polite"></section>
+
+    <section id="sql-section" class="card hidden">
+      <div class="section-header">
+        <h2>Generated SQL</h2>
+        <button id="copy-sql-btn" type="button" class="secondary-btn">Copy SQL</button>
+      </div>
+      <pre><code id="sql-output"></code></pre>
+    </section>
+
+    <section id="results-section" class="card hidden">
+      <div class="section-header">
+        <h2>Results</h2>
+        <span id="row-count" class="muted"></span>
+      </div>
+      <div class="table-wrap">
+        <table id="results-table">
+          <thead id="results-head"></thead>
+          <tbody id="results-body"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <p>Read-only queries only &bull; 5s timeout &bull; Max 200 rows &bull; 10 questions/min</p>
+    </footer>
+  </main>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

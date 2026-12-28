@@ -1,0 +1,20 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+.pytest_cache/
+
+# Environment & secrets
+.env
+
+# Dataset CSVs (never commit - Kaggle CC BY-NC-SA 4.0)
+data/*.csv
+data/*.zip
+
+# OS / editors
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
